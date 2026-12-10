@@ -1,0 +1,23 @@
+# Local credentials, conversations and run databases
+.env
+.env.*
+!.env.example
+records/
+.cbd-lab/
+.cbd_lab/
+cbd-data/
+data/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.jsonl
+
+# Local tooling and distribution archives
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+*.zip

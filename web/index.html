@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#172c30" />
+    <title>CBD Lab | AI Agent Security Playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/cbd.css" />
+    <link rel="stylesheet" href="/cbd-conversation.css" />
+    <script type="module" src="/cbd.js"></script>
+  </head>
+  <body>
+    <a href="#main" class="skip" id="skip">본문으로 이동</a>
+    <header class="top">
+      <a class="brand" href="#labs"
+        ><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>CBD Lab</a
+      >
+      <span class="product">AI Agent Security Playground</span>
+      <label class="language" for="locale">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <ellipse cx="12" cy="12" rx="4" ry="9" />
+          <path d="M3 12h18" /></svg
+        ><select id="locale" aria-label="Language / 언어">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+    </header>
+    <div class="layout">
+      <aside>
+        <nav id="navigation"></nav>
+      </aside>
+      <main id="main" tabindex="-1">
+        <div id="notice" role="status" hidden></div>
+        <div id="app" aria-busy="true">CBD Lab …</div>
+      </main>
+    </div>
+    <dialog id="deleteDialog" aria-labelledby="deleteTitle" aria-describedby="deleteDescription">
+      <form method="dialog">
+        <h2 id="deleteTitle"></h2>
+        <p id="deleteDescription"></p>
+        <div id="deleteScope"></div>
+        <div class="actions"><button value="cancel" autofocus></button><button value="delete" class="destructive"></button></div>
+      </form>
+    </dialog>
+    <dialog id="details" aria-labelledby="detailTitle">
+      <form method="dialog"><button class="close" aria-label="Close / 닫기">×</button></form>
+      <h2 id="detailTitle"></h2>
+      <div id="detailBody"></div>
+    </dialog>
+    <dialog id="leaveConfigDialog" aria-labelledby="leaveConfigTitle" aria-describedby="leaveConfigDestination">
+      <h2 id="leaveConfigTitle"></h2>
+      <p id="leaveConfigDestination"></p>
+      <form method="dialog" class="actions">
+        <button value="save" class="primary" autofocus></button>
+        <button value="discard"></button>
+        <button value="cancel"></button>
+      </form>
+    </dialog>
+  </body>
+</html>
