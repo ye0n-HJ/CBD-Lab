@@ -99,6 +99,9 @@ The recipient can apply and edit the Lab's data, APIs, prompts, policies and eva
 If the shared Lab uses a separately added API, that API must also be implemented in the receiving environment.
 Before sharing, make sure you used virtual data instead of real personal information and that your text contains nothing sensitive. API keys, conversation records and run state are not included in the exported file and stay on the original computer.
 
+To practice right away without any setup, import an example Lab by difficulty from [`labs/challenges/`](labs/challenges/README.md).
+If you want to share Lab configurations you built, please add them under [`labs/community-labs/`](labs/community-labs/README.md).
+
 ### Connect your own model
 
 You can choose from OpenAI, Anthropic Claude, Google Gemini, xAI Grok, OpenCode Go, OpenCode Console and Local LLM.
@@ -129,6 +132,7 @@ The default chatbot replies in the language of each message, so you can switch b
 | `cbd_lab/` | Python server, virtual service, policy evaluation, storage and model adapters |
 | `web/` | Interface entry point `index.html`, JavaScript modules in `js/` and styles in `css/` |
 | `tests/backend/`, `tests/web/` | Python and JavaScript tests |
+| `labs/challenges/`, `labs/community-labs/` | Example Labs by difficulty and Lab definition JSON shared by users |
 | `scripts/` | Tool for building a source archive |
 
 ## Verifying changes

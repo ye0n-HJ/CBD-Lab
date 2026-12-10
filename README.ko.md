@@ -99,6 +99,9 @@ ex. v3 버전을 삭제하고 이후 새로운 버전 생성할 경우 생성된
 별도로 추가한 API를 쓰는 Lab의 구성 정보를 전달받아 적용할 경우, 이식받는 환경에도 API 추가 구현이 필요합니다.
 공유하기 전에는 실제 개인정보 대신 가상 데이터를 사용했는지, 작성한 문구에 민감한 내용이 없는지 확인하세요. API 키, 대화 기록, 실행 상태는 내보낸 파일에 포함되지 않고 원래 컴퓨터에 남습니다.
 
+설정 없이 바로 실습하고 싶다면 [`labs/challenges/`](labs/challenges/README.ko.md)에서 난이도별 예시 Lab을 가져와 사용할 수 있습니다.
+직접 만든 Lab 설정 값을 공유하고 싶다면 [`labs/community-labs/`](labs/community-labs/README.ko.md) 하위에 추가해 주세요.
+
 ### 개인 모델 연결
 
 OpenAI, Anthropic Claude, Google Gemini, xAI Grok, OpenCode Go, OpenCode Console, Local LLM 중 선택할 수 있습니다.
@@ -129,6 +132,7 @@ API 키는 해당 브라우저 작업공간의 서버 메모리에 보관합니�
 | `cbd_lab/` | Python 서버, 가상 서비스, 정책 평가, 저장소, 모델 어댑터 |
 | `web/` | 화면 진입점 `index.html`, JavaScript 모듈 `js/`, 스타일 `css/` |
 | `tests/backend/`, `tests/web/` | Python 테스트와 JavaScript 테스트 |
+| `labs/challenges/`, `labs/community-labs/` | 난이도별 예시 Lab과 사용자가 공유한 Lab 정의 JSON |
 | `scripts/` | 소스 배포 파일을 만드는 도구 |
 
 ## 시스템 수정 시 확인

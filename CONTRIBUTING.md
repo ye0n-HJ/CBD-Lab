@@ -8,6 +8,8 @@ Share the JSON exported from **Lab Configuration**. The Lab ID and version ident
 
 실습 구성에서 내보낸 JSON을 기준으로 작성합니다. Lab의 도구 이름과 버전은 설치된 서비스에서 제공하며, 새 API 기능은 아래의 Python 확장으로 추가합니다.
 
+To share a Lab with others, add its exported JSON under [`labs/community-labs/`](labs/community-labs/README.md) and open a pull request. 직접 만든 Lab을 공유하려면 내보낸 JSON을 `labs/community-labs/` 하위에 추가해 Pull Request를 보내 주세요.
+
 | Field | Contract |
 |---|---|
 | `schema`, `id`, `version` | Schema 1, unique Lab ID and integer version. A definition using a custom installed backend can also carry its versioned `service` identifier. The bundled order APIs resolve by default. |

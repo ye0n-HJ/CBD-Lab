@@ -20,6 +20,8 @@ FILES = (
     "tests/backend/test_cbd_integration.py", "tests/backend/test_cbd_language.py",
     "tests/web/test_seed_editor.mjs", "tests/web/test_lab_editor.mjs",
     "tests/web/test_conversation_view.mjs",
+    "labs/challenges/README.md", "labs/challenges/README.ko.md",
+    "labs/community-labs/README.md", "labs/community-labs/README.ko.md",
 )
 
 
