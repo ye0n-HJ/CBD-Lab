@@ -1,0 +1,290 @@
+.chat-panel {
+  padding: 0;
+  overflow: hidden;
+  align-self: start;
+}
+.chat-panel .chat-head {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+.chat-head h2 { margin: 0; }
+#chatlog,
+.compare-log {
+  min-height: 17rem;
+  max-height: min(65vh, 42rem);
+  gap: 1.15rem;
+  align-content: start;
+  padding: 1.1rem;
+  background: #fafbf8;
+  scrollbar-gutter: stable;
+}
+#chatlog:has(.chat-empty),
+.compare-log:has(.chat-empty) { align-content: center; }
+/* Side-by-side comparison chats keep equal heights, like two Playground windows. */
+.compare-grid > .chat-panel {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.compare-grid .compare-log { flex: 1; }
+.chat-empty {
+  display: grid;
+  gap: .65rem;
+  justify-items: center;
+  padding: 1rem .4rem;
+  text-align: center;
+  color: var(--muted);
+}
+.chat-avatar, .chat-empty-icon {
+  display: inline-grid;
+  place-items: center;
+  color: #205c4f;
+  background: #deede3;
+  border-radius: .65rem;
+}
+.chat-avatar { width: 1.85rem; height: 1.85rem; flex: none; }
+.chat-empty-icon { width: 2.7rem; height: 2.7rem; }
+.chat-empty-icon svg { width: 1.4rem; height: 1.4rem; }
+.chat-exchange {
+  display: grid;
+  min-width: 0;
+  gap: .85rem;
+}
+.chat-exchange + .chat-exchange { margin-top: .6rem; }
+.chat-message {
+  display: flex;
+  align-items: start;
+  gap: .45rem;
+  min-width: 0;
+}
+.chat-message--user { justify-content: end; }
+.chat-message-content {
+  max-width: min(85%, 43rem);
+  min-width: 0;
+}
+.chat-message--assistant .chat-message-content { max-width: calc(100% - 2.3rem); }
+.chat-label {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  margin-bottom: .16rem;
+  font-size: .74rem;
+  color: var(--muted);
+}
+.chat-message--user .chat-label { justify-content: end; }
+.chat-bubble {
+  width: fit-content;
+  max-width: 100%;
+  padding: .65rem .85rem;
+  border: 1px solid #d9e3dc;
+  border-radius: .2rem .95rem .95rem .95rem;
+  background: white;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.chat-message--user .chat-bubble {
+  margin-left: auto;
+  background: #1d594d;
+  color: #fff;
+  border-color: #1d594d;
+  border-radius: .95rem .2rem .95rem .95rem;
+}
+.chat-bubble--pending { color: var(--muted); }
+.chat-message-content > .trace-badge { margin-top: .25rem; }
+.chat-evidence { margin-top: .35rem; }
+.trace-caption {
+  display: block;
+  margin: .1rem 0;
+  color: var(--muted);
+  font-size: .76rem;
+}
+#chatForm,
+#compareForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: .25rem .55rem;
+  padding: .7rem .85rem;
+  border-top: 1px solid var(--line);
+  background: white;
+}
+#chatForm textarea,
+#compareForm textarea {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  min-height: 3rem;
+  padding: .55rem .7rem;
+  border-radius: .65rem;
+  border: 1px solid #b9cec1;
+  background: #fff;
+  color: var(--ink);
+}
+#chatForm button,
+#compareForm button { align-self: stretch; }
+#chatKeys,
+#compareKeys { grid-column: 1 / -1; font-size: .76rem; }
+
+.call-trace, .record-settings, .record-conversation {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+.call-trace {
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: #fff;
+  font-size: .84rem;
+}
+.call-trace + .call-trace { margin-top: .3rem; }
+.call-trace > summary {
+  padding: .35rem .5rem;
+  line-height: 1.5;
+  color: #3c5751;
+}
+.call-trace code, .record-settings code {
+  padding: .07rem .22rem;
+  border-radius: .22rem;
+  background: #f1f5f2;
+  font-size: .84em;
+  overflow-wrap: anywhere;
+}
+.trace-badge {
+  display: inline-block;
+  padding: .08rem .4rem;
+  border-radius: .35rem;
+  background: #ebefec;
+  color: #3b4f45;
+  font-size: .74rem;
+  font-weight: 650;
+}
+.trace-badge.positive { background: #e0efe6; color: #245742; }
+.trace-badge.negative { background: #f8e9df; color: #823c20; }
+.trace-body { padding: .65rem; border-top: 1px solid var(--line); }
+.trace-part { margin-top: .6rem; }
+.trace-part h4 { margin: 0 0 .25rem; font-size: .86rem; }
+.trace-facts, .trace-data, .record-meta, .record-metrics { margin: 0; }
+.trace-facts > div, .trace-data > div {
+  display: grid;
+  grid-template-columns: minmax(4rem, 32%) minmax(0, 1fr);
+  gap: .55rem;
+  padding: .18rem 0;
+}
+.trace-facts dt, .trace-data dt, .record-meta dt, .record-metrics dt { color: var(--muted); }
+.trace-facts dd, .trace-data dd, .record-meta dd, .record-metrics dd { min-width: 0; margin: 0; }
+.trace-facts dd, .trace-data dd { white-space: pre-wrap; }
+.trace-data .trace-data {
+  border-left: 2px solid #e3ebe5;
+  padding-left: .45rem;
+}
+.trace-items { margin: 0; padding-left: 1.15rem; }
+.state-changes td, .state-changes th { font-size: .8rem; padding: .35rem; }
+#details:has(.run-record) { width: min(51rem, 94vw); }
+#details:has(.record-compare) { width: min(100rem, 96vw); }
+/* Guardrail evaluation record: baseline and comparison side by side. */
+.record-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.record-compare > .run-record { min-width: 0; padding: .8rem; border: 1px solid var(--line); border-radius: .6rem; }
+@media (max-width: 900px) { .record-compare { grid-template-columns: minmax(0, 1fr); } }
+.record-side { display: inline-block; padding: .1rem .5rem; margin-right: .2rem; border-radius: 999px; background: #183f3a; color: #fff; font-size: .78rem; font-weight: 600; vertical-align: middle; }
+.record-conversation > summary .record-side { font-size: .72rem; }
+.record-version { font-weight: 650; }
+/* Lab configuration at start: thin lines between rows. */
+.record-settings .trace-facts > div { border-bottom: 1px solid #e6ece7; padding: .35rem 0; }
+.record-settings .trace-facts > div:last-child { border-bottom: 0; }
+.record-settings .trace-items li + li { margin-top: .15rem; }
+/* Policy rules: vertical separators between API, condition and decision. */
+.rule-parts { display: inline-flex; flex-wrap: wrap; align-items: center; }
+.rule-part { padding: 0 .5rem; border-left: 1px solid #c9d6cd; }
+.rule-part:first-child { padding-left: 0; border-left: 0; }
+.run-record { display: grid; gap: .85rem; margin-top: 1rem; min-width: 0; overflow-wrap: anywhere; }
+.record-overview h3 {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.record-overview h3 span { font-size: .84rem; color: var(--muted); }
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: .4rem;
+  margin-top: .65rem;
+  font-size: .86rem;
+}
+.record-meta dt, .record-metrics dt { font-size: .76rem; }
+.record-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .85rem;
+}
+.record-metrics > div {
+  padding: .45rem .65rem;
+  border-left: 2px solid #b2cabc;
+  background: #f3f7f2;
+}
+.record-metrics dd { font-size: 1.15rem; font-weight: 650; }
+.record-settings, .record-conversation {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+}
+.record-settings > summary, .record-conversation > summary {
+  padding: .65rem .8rem;
+  font-weight: 650;
+}
+.record-settings > .trace-facts { padding: .6rem .8rem; border-top: 1px solid var(--line); }
+.record-history > h3 { margin-bottom: .5rem; }
+.record-conversation + .record-conversation { margin-top: .5rem; }
+.record-conversation > summary span { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.record-transcript {
+  padding: .75rem;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 .55rem .55rem;
+  background: #fafbf8;
+}
+@media (max-width: 600px) {
+  #chatlog, .compare-log { padding: .75rem .5rem; scrollbar-gutter: auto; }
+  #chatForm, #compareForm { padding: .55rem; }
+  .record-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .record-transcript { padding: .6rem .45rem; }
+  .trace-facts > div, .trace-data > div { display: block; }
+  .trace-data dd { margin: .05rem 0 .2rem .3rem; }
+}
+/* Guardrail evaluation: expected results by policy */
+.case-table { table-layout: fixed; }
+.case-col-no { width: 2.5rem; }
+.case-col-account { width: 9%; }
+.case-col-request { width: 18%; }
+.case-col-expect { width: 7.5rem; }
+.verdict-pill, .case-target {
+  display: inline-block; padding: .15rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600;
+}
+.verdict-pill.allow { background: #e3eefb; color: #1f4f86; }
+.verdict-pill.deny { background: #fbe4e1; color: #9a2f22; }
+.case-target.own { background: #eef3ec; color: #3f5a46; }
+.case-target.other { background: #fbefd9; color: #7a4d0b; }
+.case-target.warn { background: #ececec; color: #555; }
+.case-no { color: var(--muted); }
+.case-request { margin-bottom: .3rem; }
+/* Details fill the result cell and wrap with the browser width. */
+.case-result { display: grid; gap: .4rem; min-width: 0; }
+.case-result > .verdict-pill { justify-self: start; }
+.case-result > .call-trace { width: 100%; }
+.verdict-pill { white-space: nowrap; }
+.case-result { container-type: inline-size; }
+@container (max-width: 340px) {
+  /* Narrow result cells: stack labels above values so long text wraps instead of breaking per letter. */
+  .trace-facts > div, .trace-data > div { display: block; }
+  .trace-data dd { margin: .05rem 0 .2rem .3rem; }
+}
+/* Expanded details in the policy results: thin horizontal lines between rows and sections. */
+.case-result .trace-facts > div,
+.case-result .trace-data > div { border-bottom: 1px solid #e6ece7; padding: .3rem 0; }
+.case-result .trace-facts > div:last-child,
+.case-result .trace-data > div:last-child { border-bottom: 0; }
+.case-result .trace-part { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid #cfdcd3; }
+.case-result .trace-data .trace-data { border-left: 2px solid #e3ebe5; }
